@@ -1,0 +1,177 @@
+<xs:schema xmlns:tns="http://servico.exitus.ueg.br/" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="unqualified" targetNamespace="http://servico.exitus.ueg.br/" version="1.0">
+
+  <xs:element name="getOfertaDisciplinaProfessor" type="tns:getOfertaDisciplinaProfessor"/>
+
+  <xs:element name="getOfertaDisciplinaProfessorResponse" type="tns:getOfertaDisciplinaProfessorResponse"/>
+
+  <xs:complexType name="getOfertaDisciplinaProfessor">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="arg0" type="xs:string"/>
+      <xs:element minOccurs="0" name="arg1" type="tns:anoSemestre"/>
+      <xs:element minOccurs="0" name="arg2" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="anoSemestre">
+    <xs:complexContent>
+      <xs:extension base="tns:entidade">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="descricao" type="xs:string"/>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType abstract="true" name="entidade">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="dataAtualizacao" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getOfertaDisciplinaProfessorResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:retorno"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="retorno">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="lista" nillable="true" type="xs:anyType"/>
+      <xs:element minOccurs="0" name="mensagem" type="xs:string"/>
+      <xs:element name="ok" type="xs:boolean"/>
+      <xs:element minOccurs="0" name="severidade" type="tns:severidade"/>
+      <xs:element minOccurs="0" name="severidadeMensagem" type="xs:string"/>
+      <xs:element minOccurs="0" name="valor" type="xs:anyType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ofertaDisciplinaProfessor">
+    <xs:complexContent>
+      <xs:extension base="tns:entidade">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+          <xs:element minOccurs="0" name="ofertaDisciplina" type="tns:ofertaDisciplina"/>
+          <xs:element minOccurs="0" name="professor" type="tns:professor"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="ofertaDisciplina">
+    <xs:complexContent>
+      <xs:extension base="tns:entidade">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="disciplina" type="tns:disciplina"/>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+          <xs:element minOccurs="0" name="ofertaCurso" type="tns:ofertaCurso"/>
+          <xs:element maxOccurs="unbounded" minOccurs="0" name="ofertaDisciplinaAlunos" nillable="true" type="tns:ofertaDisciplinaAluno"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="disciplina">
+    <xs:complexContent>
+      <xs:extension base="tns:entidade">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+          <xs:element minOccurs="0" name="nome" type="xs:string"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="ofertaCurso">
+    <xs:complexContent>
+      <xs:extension base="tns:entidade">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="anoSemestre" type="tns:anoSemestre"/>
+          <xs:element minOccurs="0" name="campus" type="tns:campus"/>
+          <xs:element minOccurs="0" name="curso" type="tns:curso"/>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+          <xs:element minOccurs="0" name="matriz" type="tns:matriz"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="campus">
+    <xs:complexContent>
+      <xs:extension base="tns:entidade">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+          <xs:element minOccurs="0" name="nome" type="xs:string"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="curso">
+    <xs:complexContent>
+      <xs:extension base="tns:entidade">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+          <xs:element minOccurs="0" name="nome" type="xs:string"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="matriz">
+    <xs:complexContent>
+      <xs:extension base="tns:entidade">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="descricao" type="xs:string"/>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="ofertaDisciplinaAluno">
+    <xs:complexContent>
+      <xs:extension base="tns:entidade">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="aluno" type="tns:aluno"/>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+          <xs:element minOccurs="0" name="ofertaDisciplina" type="tns:ofertaDisciplina"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="aluno">
+    <xs:complexContent>
+      <xs:extension base="tns:entidade">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+          <xs:element minOccurs="0" name="nome" type="xs:string"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="professor">
+    <xs:complexContent>
+      <xs:extension base="tns:entidade">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+          <xs:element minOccurs="0" name="nome" type="xs:string"/>
+          <xs:element minOccurs="0" name="senha" type="xs:string"/>
+          <xs:element minOccurs="0" name="usuario" type="xs:string"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:simpleType name="severidade">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ALERTA"/>
+      <xs:enumeration value="ERRO"/>
+      <xs:enumeration value="SUCESSO"/>
+      <xs:enumeration value="INFORMATIVO"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>

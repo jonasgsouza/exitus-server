@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="AnoSemestreServiceService" targetNamespace="http://servico.exitus.ueg.br/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://servico.exitus.ueg.br/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <schema xmlns="http://www.w3.org/2001/XMLSchema">
+  <import namespace="http://servico.exitus.ueg.br/" schemaLocation="anosemestreservice_schema1.xsd"/>
+</schema>
+  </wsdl:types>
+  <wsdl:message name="getAnosSemestres">
+    <wsdl:part name="parameters" element="tns:getAnosSemestres">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getAnosSemestresResponse">
+    <wsdl:part name="parameters" element="tns:getAnosSemestresResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="AnoSemestreService">
+    <wsdl:operation name="getAnosSemestres">
+      <wsdl:input name="getAnosSemestres" message="tns:getAnosSemestres">
+    </wsdl:input>
+      <wsdl:output name="getAnosSemestresResponse" message="tns:getAnosSemestresResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="AnoSemestreServiceServiceSoapBinding" type="tns:AnoSemestreService">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getAnosSemestres">
+      <soap:operation soapAction="urn:GetAnosSemestres" style="document"/>
+      <wsdl:input name="getAnosSemestres">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getAnosSemestresResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="AnoSemestreServiceService">
+    <wsdl:port name="AnoSemestreServicePort" binding="tns:AnoSemestreServiceServiceSoapBinding">
+      <soap:address location="http://localhost:8080/exitus-webservice/services/AnoSemestreServicePort"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="FrequenciaServiceService" targetNamespace="http://servico.exitus.ueg.br/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://servico.exitus.ueg.br/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <schema xmlns="http://www.w3.org/2001/XMLSchema">
+  <import namespace="http://servico.exitus.ueg.br/" schemaLocation="frequenciaservice_schema1.xsd"/>
+</schema>
+  </wsdl:types>
+  <wsdl:message name="agendarSincronizacaoFrequencia">
+    <wsdl:part name="parameters" element="tns:agendarSincronizacaoFrequencia">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="atualizarFrequenciaResponse">
+    <wsdl:part name="parameters" element="tns:atualizarFrequenciaResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="verificarStatusSincronizacao">
+    <wsdl:part name="parameters" element="tns:verificarStatusSincronizacao">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="agendarSincronizacaoFrequenciaResponse">
+    <wsdl:part name="parameters" element="tns:agendarSincronizacaoFrequenciaResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="verificarStatusSincronizacaoResponse">
+    <wsdl:part name="parameters" element="tns:verificarStatusSincronizacaoResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="atualizarFrequencia">
+    <wsdl:part name="parameters" element="tns:atualizarFrequencia">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="FrequenciaService">
+    <wsdl:operation name="agendarSincronizacaoFrequencia">
+      <wsdl:input name="agendarSincronizacaoFrequencia" message="tns:agendarSincronizacaoFrequencia">
+    </wsdl:input>
+      <wsdl:output name="agendarSincronizacaoFrequenciaResponse" message="tns:agendarSincronizacaoFrequenciaResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="verificarStatusSincronizacao">
+      <wsdl:input name="verificarStatusSincronizacao" message="tns:verificarStatusSincronizacao">
+    </wsdl:input>
+      <wsdl:output name="verificarStatusSincronizacaoResponse" message="tns:verificarStatusSincronizacaoResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="atualizarFrequencia">
+      <wsdl:input name="atualizarFrequencia" message="tns:atualizarFrequencia">
+    </wsdl:input>
+      <wsdl:output name="atualizarFrequenciaResponse" message="tns:atualizarFrequenciaResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="FrequenciaServiceServiceSoapBinding" type="tns:FrequenciaService">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="agendarSincronizacaoFrequencia">
+      <soap:operation soapAction="urn:AgendarSincronizacaoFrequencia" style="document"/>
+      <wsdl:input name="agendarSincronizacaoFrequencia">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="agendarSincronizacaoFrequenciaResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="verificarStatusSincronizacao">
+      <soap:operation soapAction="urn:VerificarStatusSincronizacao" style="document"/>
+      <wsdl:input name="verificarStatusSincronizacao">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="verificarStatusSincronizacaoResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="atualizarFrequencia">
+      <soap:operation soapAction="urn:AtualizarFrequencia" style="document"/>
+      <wsdl:input name="atualizarFrequencia">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="atualizarFrequenciaResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="FrequenciaServiceService">
+    <wsdl:port name="FrequenciaServicePort" binding="tns:FrequenciaServiceServiceSoapBinding">
+      <soap:address location="http://localhost:8080/exitus-webservice/services"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="AutenticadorServiceService" targetNamespace="http://servico.exitus.ueg.br/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://servico.exitus.ueg.br/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+    <schema xmlns="http://www.w3.org/2001/XMLSchema">
+  <import namespace="http://servico.exitus.ueg.br/" schemaLocation="autenticadorservice_schema1.xsd"/>
+</schema>
+  </wsdl:types>
+  <wsdl:message name="getIdentificadorUsuarioResponse">
+    <wsdl:part name="parameters" element="tns:getIdentificadorUsuarioResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="validarToken">
+    <wsdl:part name="parameters" element="tns:validarToken">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="autenticarResponse">
+    <wsdl:part name="parameters" element="tns:autenticarResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="validarTokenResponse">
+    <wsdl:part name="parameters" element="tns:validarTokenResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getIdentificadorUsuario">
+    <wsdl:part name="parameters" element="tns:getIdentificadorUsuario">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="autenticar">
+    <wsdl:part name="parameters" element="tns:autenticar">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="AutenticadorService">
+    <wsdl:operation name="getIdentificadorUsuario">
+      <wsdl:input name="getIdentificadorUsuario" message="tns:getIdentificadorUsuario">
+    </wsdl:input>
+      <wsdl:output name="getIdentificadorUsuarioResponse" message="tns:getIdentificadorUsuarioResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="validarToken">
+      <wsdl:input name="validarToken" message="tns:validarToken">
+    </wsdl:input>
+      <wsdl:output name="validarTokenResponse" message="tns:validarTokenResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="autenticar">
+      <wsdl:input name="autenticar" message="tns:autenticar">
+    </wsdl:input>
+      <wsdl:output name="autenticarResponse" message="tns:autenticarResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="AutenticadorServiceServiceSoapBinding" type="tns:AutenticadorService">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getIdentificadorUsuario">
+      <soap:operation soapAction="urn:GetIdentificadorUsuario" style="document"/>
+      <wsdl:input name="getIdentificadorUsuario">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getIdentificadorUsuarioResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="validarToken">
+      <soap:operation soapAction="urn:ValidarToken" style="document"/>
+      <wsdl:input name="validarToken">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="validarTokenResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="autenticar">
+      <soap:operation soapAction="urn:Autenticar" style="document"/>
+      <wsdl:input name="autenticar">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="autenticarResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="AutenticadorServiceService">
+    <wsdl:port name="AutenticadorServicePort" binding="tns:AutenticadorServiceServiceSoapBinding">
+      <soap:address location="http://localhost:8080/exitus-webservice/services"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

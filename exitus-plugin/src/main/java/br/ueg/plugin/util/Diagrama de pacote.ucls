@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<class-diagram version="1.2.2" icons="false" always-add-relationships="false" generalizations="false" 
+  realizations="false" associations="false" dependencies="true" nesting-relationships="false" router="FAN">  
+  <package id="1" language="java" name="br.ueg.plugin" project="exitus-plugin" 
+    file="/exitus-plugin/src/main/java/br/ueg/plugin" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="49" width="101" x="146" y="120"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="2" language="java" name="br.ueg.plugin.util" project="exitus-plugin" 
+    file="/exitus-plugin/src/main/java/br/ueg/plugin/util" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="49" width="101" x="146" y="209"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <dependency id="3">    
+    <end type="SOURCE" refId="1"/>    
+    <end type="TARGET" refId="2"/>  
+  </dependency>  
+  <classifier-display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
+    sort-features="false" accessors="true" visibility="true">    
+    <attributes public="true" package="true" protected="true" private="true" static="true"/>    
+    <operations public="true" package="true" protected="true" private="true" static="true"/>  
+  </classifier-display>  
+  <association-display labels="true" multiplicity="false"/>
+</class-diagram>

@@ -1,0 +1,56 @@
+<xs:schema xmlns:tns="http://servico.exitus.ueg.br/" xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://servico.exitus.ueg.br/" version="1.0">
+
+  <xs:element name="getAnosSemestres" type="tns:getAnosSemestres"/>
+
+  <xs:element name="getAnosSemestresResponse" type="tns:getAnosSemestresResponse"/>
+
+  <xs:complexType name="getAnosSemestres">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="arg0" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getAnosSemestresResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:retorno"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="retorno">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="lista" nillable="true" type="xs:anyType"/>
+      <xs:element minOccurs="0" name="mensagem" type="xs:string"/>
+      <xs:element name="ok" type="xs:boolean"/>
+      <xs:element minOccurs="0" name="severidade" type="tns:severidade"/>
+      <xs:element minOccurs="0" name="severidadeMensagem" type="xs:string"/>
+      <xs:element minOccurs="0" name="valor" type="xs:anyType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="anoSemestre">
+    <xs:complexContent>
+      <xs:extension base="tns:entidade">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="descricao" type="xs:string"/>
+          <xs:element minOccurs="0" name="id" type="xs:long"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType abstract="true" name="entidade">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="dataAtualizacao" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="severidade">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ALERTA"/>
+      <xs:enumeration value="ERRO"/>
+      <xs:enumeration value="SUCESSO"/>
+      <xs:enumeration value="INFORMATIVO"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<class-diagram version="1.2.2" icons="false" always-add-relationships="false" generalizations="false" 
+  realizations="false" associations="false" dependencies="true" nesting-relationships="false" router="FAN">  
+  <package id="1" language="java" name="br.ueg.exitus.utils" project="exitus-webservice" 
+    file="/exitus-webservice/src/main/java/br/ueg/exitus/utils" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="49" width="108" x="629" y="393"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="2" language="java" name="br.ueg.exitus.modelo" project="exitus-webservice" 
+    file="/exitus-webservice/src/main/java/br/ueg/exitus/modelo" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="49" width="126" x="499" y="571"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="3" language="java" name="br.ueg.exitus.sincronizacao.tarefas" project="exitus-webservice" 
+    file="/exitus-webservice/src/main/java/br/ueg/exitus/sincronizacao/tarefas" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="49" width="208" x="608" y="215"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="4" language="java" name="br.ueg.exitus.plugin" project="exitus-webservice" 
+    file="/exitus-webservice/src/main/java/br/ueg/exitus/plugin" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="49" width="118" x="331" y="482"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="5" language="java" name="br.ueg.exitus.dto" project="exitus-webservice" 
+    file="/exitus-webservice/src/main/java/br/ueg/exitus/dto" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="49" width="102" x="42" y="126"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="6" language="java" name="br.ueg.exitus.teste" project="exitus-webservice" 
+    file="/exitus-webservice/src/main/java/br/ueg/exitus/teste" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="49" width="113" x="610" y="37"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="7" language="java" name="br.ueg.exitus.controle" project="exitus-webservice" 
+    file="/exitus-webservice/src/main/java/br/ueg/exitus/controle" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="49" width="131" x="669" y="304"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="8" language="java" name="br.ueg.exitus.dao" project="exitus-webservice" 
+    file="/exitus-webservice/src/main/java/br/ueg/exitus/dao" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="49" width="105" x="978" y="126"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="9" language="java" name="br.ueg.exitus.servico" project="exitus-webservice" 
+    file="/exitus-webservice/src/main/java/br/ueg/exitus/servico" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="49" width="126" x="413" y="37"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="10" language="java" name="br.ueg.exitus.sincronizador" project="exitus-sincronizador" 
+    file="/exitus-sincronizador/src/br/ueg/exitus/sincronizador" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="49" width="101" x="898" y="215"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="11" language="java" name="br.ueg.plugin" project="exitus-plugin" 
+    file="/exitus-plugin/src/main/java/br/ueg/plugin" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="49" width="101" x="249" y="126"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <package id="12" language="java" name="br.ueg.plugin.util" project="exitus-plugin" 
+    file="/exitus-plugin/src/main/java/br/ueg/plugin/util" binary="false" corner="BOTTOM_RIGHT">    
+    <position height="49" width="101" x="289" y="215"/>    
+    <display autosize="true" stereotype="true" sort-features="false" accessors="true"/>  
+  </package>  
+  <dependency id="13">    
+    <bendpoint x="867" y="215"/>    
+    <bendpoint x="867" y="304"/>    
+    <end type="SOURCE" refId="8"/>    
+    <end type="TARGET" refId="1"/>  
+  </dependency>  
+  <dependency id="14">    
+    <end type="SOURCE" refId="7"/>    
+    <end type="TARGET" refId="1"/>  
+  </dependency>  
+  <dependency id="15">    
+    <bendpoint x="1050" y="215"/>    
+    <bendpoint x="990" y="304"/>    
+    <bendpoint x="930" y="393"/>    
+    <bendpoint x="867" y="482"/>    
+    <end type="SOURCE" refId="8"/>    
+    <end type="TARGET" refId="2"/>  
+  </dependency>  
+  <dependency id="16">    
+    <end type="SOURCE" refId="1"/>    
+    <end type="TARGET" refId="4"/>  
+  </dependency>  
+  <dependency id="17">    
+    <bendpoint x="617" y="304"/>    
+    <bendpoint x="598" y="393"/>    
+    <end type="SOURCE" refId="3"/>    
+    <end type="TARGET" refId="4"/>  
+  </dependency>  
+  <dependency id="18">    
+    <end type="SOURCE" refId="3"/>    
+    <end type="TARGET" refId="7"/>  
+  </dependency>  
+  <dependency id="19">    
+    <bendpoint x="573" y="482"/>    
+    <end type="SOURCE" refId="1"/>    
+    <end type="TARGET" refId="2"/>  
+  </dependency>  
+  <dependency id="20">    
+    <bendpoint x="830" y="304"/>    
+    <bendpoint x="830" y="393"/>    
+    <bendpoint x="830" y="482"/>    
+    <end type="SOURCE" refId="3"/>    
+    <end type="TARGET" refId="2"/>  
+  </dependency>  
+  <dependency id="21">    
+    <end type="SOURCE" refId="11"/>    
+    <end type="TARGET" refId="12"/>  
+  </dependency>  
+  <dependency id="22">    
+    <bendpoint x="767" y="393"/>    
+    <bendpoint x="767" y="482"/>    
+    <end type="SOURCE" refId="7"/>    
+    <end type="TARGET" refId="2"/>  
+  </dependency>  
+  <dependency id="23">    
+    <bendpoint x="846" y="215"/>    
+    <end type="SOURCE" refId="7"/>    
+    <end type="TARGET" refId="8"/>  
+  </dependency>  
+  <dependency id="24">    
+    <end type="SOURCE" refId="8"/>    
+    <end type="TARGET" refId="3"/>  
+  </dependency>  
+  <dependency id="25">    
+    <bendpoint x="619" y="126"/>    
+    <end type="SOURCE" refId="6"/>    
+    <end type="TARGET" refId="3"/>  
+  </dependency>  
+  <dependency id="26">    
+    <bendpoint x="153" y="215"/>    
+    <bendpoint x="153" y="304"/>    
+    <bendpoint x="153" y="393"/>    
+    <bendpoint x="153" y="482"/>    
+    <end type="SOURCE" refId="5"/>    
+    <end type="TARGET" refId="2"/>  
+  </dependency>  
+  <dependency id="27">    
+    <end type="SOURCE" refId="4"/>    
+    <end type="TARGET" refId="2"/>  
+  </dependency>  
+  <dependency id="28">    
+    <bendpoint x="638" y="304"/>    
+    <end type="SOURCE" refId="3"/>    
+    <end type="TARGET" refId="1"/>  
+  </dependency>  
+  <classifier-display autosize="true" stereotype="true" package="true" initial-value="false" signature="true" 
+    sort-features="false" accessors="true" visibility="true">    
+    <attributes public="true" package="true" protected="true" private="true" static="true"/>    
+    <operations public="true" package="true" protected="true" private="true" static="true"/>  
+  </classifier-display>  
+  <association-display labels="true" multiplicity="true"/>
+</class-diagram>
